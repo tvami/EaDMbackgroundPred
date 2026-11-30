@@ -1370,8 +1370,9 @@ studies; `plotSigmaVsMass_CMSstyle.py` is the one that goes in the AN.
 ## How the paper figures are made (EXO-26-004)
 
 Every figure in the paper (gitlab `tdr/papers/EXO-26-004`) is a copy of the output of one command below; each was checked to be identical to the file in the paper's `Figures/`.
-Font sizes are set so that at one PRL column (246 pt) CMS is about 10 pt, Preliminary and the top-right label 8 pt, axis titles 9.5 pt, tick labels 8 pt and legend/in-plot text 7 pt (CWR, 2026-11-23). Fig. 3 comes from the ceph work-dir scripts named below, which are not in this repo.
+Font sizes are set so that at one PRL column (246 pt) CMS is about 10 pt, the top-right label 8 pt, axis titles 9.5 pt, tick labels 8 pt and legend/in-plot text 7 pt (CWR, 2026-11-23). Fig. 3 comes from the ceph work-dir scripts named below, which are not in this repo.
 To change a figure: edit the script or the options, rerun the command, and copy the output over the file in the paper's `Figures/`.
+The paper figures carry no text after "CMS" (no "Preliminary", CWR 2026-11-30) and the limit bands use the CMS green/yellow ("Brazilian flag") colors: 68% `#00CC00` (kGreen+1), 95% `#FFCC00` (kOrange).
 
 Common environment for the commands run in the CMSSW area (`ENV` below):
 
@@ -1388,10 +1389,10 @@ Inputs: the limits from pseudo-experiments (`HybridNew`) and the limit chain bui
 - **Fig. 1**, `Figures/2DA_Run3_SR_unblinded_v35_1x0_pass.pdf` (pass region), and **Fig. 5** (End Matter), `..._fail.pdf` (fail region): `ENV`, then
   ```
   python3 helper_scripts/plot2DA_SR_paper.py --area paper_figs_arc4/fig1/rpf2x0_Signal_M3000GeV_mergedDepth_SR \
-      --signal Signal_M3000GeV_mergedDepth_SR --tf 1x0 --panel pass --pull-range 1.5 \
+      --signal Signal_M3000GeV_mergedDepth_SR --tf 1x0 --panel pass --pull-range 1.5 --cms-label "" \
       --out paper_figs_arc4/fig1/2DA_Run3_SR_unblinded_v35_1x0_pass_pullzoom
   python3 helper_scripts/plot2DA_SR_paper.py --area paper_figs_arc4/fig1/rpf2x0_Signal_M3000GeV_mergedDepth_SR \
-      --signal Signal_M3000GeV_mergedDepth_SR --tf 1x0 --panel fail --no-pull \
+      --signal Signal_M3000GeV_mergedDepth_SR --tf 1x0 --panel fail --no-pull --cms-label "" \
       --out paper_figs_arc4/fig1/2DA_Run3_SR_unblinded_v35_1x0_fail_nopull
   ```
   Fig. 1: pull panel at +-1.5 (largest pass-region pull 1.02). Fig. 5: no pull panel (the fail-region pulls are all 0).
@@ -1414,7 +1415,7 @@ Inputs: the limits from pseudo-experiments (`HybridNew`) and the limit chain bui
   ```
   AT=rpf1x0pos_Binningv13_Inputv35_mergedDepths_SR_Unblind_all_HN_effPL
   python3 helper_scripts/plotSigmaVsMass_CMSstyle.py -s exp_lim/signal_${AT}_tracker_core_lowmass_alpha_max.txt -L 14.9 \
-      --dd-mass-cut 100 --dd-show-all --dd-extrapolate --extend-fog --observed --cms-label Preliminary --lumi-unit months \
+      --dd-mass-cut 100 --dd-show-all --dd-extrapolate --extend-fog --observed --cms-label "" --lumi-unit months \
       --ylabel '$\sigma^{\mathrm{SI}}_{\chi p}$ [cm$^2$]' --proton-only -o <dir> --name fig4_ddext
   ```
   `_HN_effPL`: power-law efficiency above 180 TeV. `--dd-extrapolate` continues the xenon limits to 1 PeV as dashed lines with the log-log slope of each curve's top factor of ten, and drops the capture-speed line at the LZ end; `--extend-fog` extends the neutrino fog the same way.
@@ -1427,7 +1428,7 @@ Inputs: the limits from pseudo-experiments (`HybridNew`) and the limit chain bui
   O=hybridnew_v35/figures_HN_tau0/fig6_theory10
   python3 exp_lim/set_limit_alphaMax.py --single -L "2021-2026" --outdir $O \
       -s exp_lim/signal_rpf1x0pos_Binningv13_Inputv35_mergedDepths_SR_Unblind_all_HN_alpha_max.txt -l 14.9 \
-      --cmsLabel Preliminary --unblind -o "" --noCrossingLines --extraTextPosX 0.335 --lumiUnit months \
+      --cmsLabel "" --unblind -o "" --noCrossingLines --extraTextPosX 0.335 --lumiUnit months \
       --xTitle "m_{#chi} [TeV]" --thLegend "Predicted rate" --paveTextSize 0.0375 --paveBox 0.17,0.70,0.40,0.86 \
       --legendFont 42 --legendTextSize 0.037 --legendBox 0.52,0.5175,0.93,0.89 --legendMargin 0.17 \
       --tau0 7.53e-22 --thDashAbove 14.478 --alphaSup CMB \
@@ -1438,7 +1439,7 @@ Inputs: the limits from pseudo-experiments (`HybridNew`) and the limit chain bui
 - **Fig. 7**, `Figures/ExcludedMass_mX_ep_explim_signal_rpf1x0pos_Binningv13_Inputv35_mergedDepths_SR_Unblind_all_livetime_14p9_band68_ribbon_beamdump.pdf`: `ENV`, then
   ```
   python3 helper_scripts/plotExcludedMassVsEp_2D.py -l rpf1x0pos_Binningv13_Inputv35_mergedDepths_SR_Unblind_all_HN -L 14.9 \
-      --band68 --ribbon --yaxis epsilon --cms-label Preliminary --bd-overlay --no-sn --use-cache --lumi-unit months \
+      --band68 --ribbon --yaxis epsilon --cms-label "" --bd-overlay --no-sn --use-cache --lumi-unit months \
       --xmin 2000 --alpha-label CMB --outdir hybridnew_v35/figures_HN/alphaCMB
   ```
   `--no-sn` drops the SN band, which lies below the epsilon range of the figure. Beam-dump bands: `helper_scripts/beamdump_sn_excluded_eps_bands.json`.

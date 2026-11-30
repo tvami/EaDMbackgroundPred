@@ -40,10 +40,9 @@ from plotSigmaVsMass_withDD import DD_CURVES, DD_GRAY, DD_INK     # noqa: E402
 plt.style.use(hep.style.CMS)
 
 # The band colors used by the analysis' own 1D limit plots (exp_lim/set_limit_alphaMax.py
-# lines 478-485), so the two figures read as one set: mplhep-recommended blue/gold rather than
-# the green/yellow Brazil bands.
-BAND_95 = "#85D1FB"     # +-2 sigma expected, blue
-BAND_68 = "#FFDF7F"     # +-1 sigma expected, gold
+# lines 478-485), so the two figures read as one set: the CMS green/yellow Brazil bands.
+BAND_95 = "#FFCC00"     # +-2 sigma expected, yellow (kOrange)
+BAND_68 = "#00CC00"     # +-1 sigma expected, green (kGreen+1)
 MEDIAN = "black"        # median expected, dashed
 # Font sizes, chosen for a one-column (246 pt) print of the 10x10 inch canvas (scale ~0.36):
 # FS_TEXT -> ~6.8 pt for legend and in-plot labels, FS_CMS -> CMS 10 pt, Preliminary/lumi 8 pt
