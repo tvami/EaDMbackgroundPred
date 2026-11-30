@@ -108,8 +108,8 @@ use_cache = args.use_cache
 # Edit these, then re-run with --band68 --use-cache for an instant recolor
 # (reads the cached edge points; no JSON/parquet/ROOT). CMS mplhep band colors.
 MEDIAN_COLOR = 'black'
-BAND68_COLOR = '#FFDF7F'   # gold  (68% expected)
-BAND95_COLOR = '#85D1FB'   # blue  (95% expected)
+BAND68_COLOR = '#00CC00'   # green  (68% expected, kGreen+1)
+BAND95_COLOR = '#FFCC00'   # yellow (95% expected, kOrange)
 BAND68_ALPHA = 1.0        # opaque: layers are nested, so no color-mixing at edges
 BAND95_ALPHA = 1.0
 MEDIAN_LW    = 2.4         # median contour line width
@@ -868,11 +868,11 @@ for n, ax in enumerate(axs):
             # widest window and +2sigma the narrowest -- the windows nest.
             #
             # Drawn as nested filled reach regions (matches the earlier filled 68%
-            # look, extended outward with 95%): blue = excluded at -2sigma (95%
-            # expected reach), gold = excluded at -1sigma (68%), covering the whole
+            # look, extended outward with 95%): yellow = excluded at -2sigma (95%
+            # expected reach), green = excluded at -1sigma (68%), covering the whole
             # interior; the +1/+2 sigma inner crossings are marked with thin outlines.
-            # Because the windows nest and gold fully repaints the blue center, the
-            # only VISIBLE blue is the outer ring (single opaque layer, no mixing).
+            # Because the windows nest and green fully repaints the yellow center, the
+            # only VISIBLE yellow is the outer ring (single opaque layer, no mixing).
             if BAND_EDGES is None:
                 BAND_EDGES = {}
                 for _name, _okey, _ckey in BAND_CURVES:
@@ -915,8 +915,8 @@ for n, ax in enumerate(axs):
                 # limit gives an excluded mass window [lo,hi]; they NEST
                 #   out95 (-2s) ⊃ out68 (-1s) ⊃ med ⊃ in68 (+1s) ⊃ in95 (+2s).
                 # Painting the widest first and successive windows on top yields the
-                # symmetric Brazil-like structure  blue|gold|blue|GRAY-core|blue|gold|blue
-                # (95% blue rings, 68% gold rings straddling the median line, gray = the
+                # symmetric Brazil-like structure  yellow|green|yellow|GRAY-core|yellow|green|yellow
+                # (95% yellow rings, 68% green rings straddling the median line, gray = the
                 # robustly-excluded +2s core). This is ROBUST at the low-eps nose: the
                 # inner windows simply have a shorter eps-support (out95 down to 9e-9 but
                 # med only to 1.1e-8, in95 to 1.6e-8), so where an inner window is absent
@@ -947,16 +947,16 @@ for n, ax in enumerate(axs):
                     ax.fill_betweenx(_yall, lo, hi, where=ok, color=color,
                                      linewidth=0, zorder=z)
 
-                _fillwin("out95", BAND95_COLOR, 2)   # -2s : widest window, blue
-                _fillwin("out68", BAND68_COLOR, 3)   # -1s : gold over blue centre
-                _fillwin("in68",  BAND95_COLOR, 4)   # +1s : blue again -> gold = 68% ring
+                _fillwin("out95", BAND95_COLOR, 2)   # -2s : widest window, yellow
+                _fillwin("out68", BAND68_COLOR, 3)   # -1s : green over yellow centre
+                _fillwin("in68",  BAND95_COLOR, 4)   # +1s : yellow again -> green = 68% ring
                 _fillwin("in95",  '0.80',       5)   # +2s : gray robustly-excluded core
-                # Median contour line (runs through the gold 68% band).
+                # Median contour line (runs through the green 68% band).
                 _outline("med", MEDIAN_COLOR, 'dashed', MEDIAN_LW, 20)
                 _outline("obs", 'black', 'solid', MEDIAN_LW, 21)
             else:
-                _fill("out95", BAND95_COLOR, BAND95_ALPHA, 2)   # 95% reach (blue), widest
-                _fill("out68", BAND68_COLOR, BAND68_ALPHA, 3)   # 68% reach (gold) fills interior
+                _fill("out95", BAND95_COLOR, BAND95_ALPHA, 2)   # 95% reach (yellow), widest
+                _fill("out68", BAND68_COLOR, BAND68_ALPHA, 3)   # 68% reach (green) fills interior
                 # Median contour line through the band.
                 _outline("med", MEDIAN_COLOR, 'dashed', MEDIAN_LW, 20)
                 # Thin band-edge outlines mark the +-1/+-2 sigma theory<->limit crossings.

@@ -656,14 +656,14 @@ for theory_xsecs in total_theory_xsec_list:
     WPunc.SetFillStyle(3004)
     WPunc.SetLineColor(0)
 
-    # 95% central quantile band (outer). CMS mplhep recommended color #85D1FB (blue).
+    # 95% central quantile band (outer). CMS Brazilian flag yellow (kOrange).
     g_error95 = make_smooth_graph(g_mc2minus, g_mc2plus)
-    g_error95.SetFillColor(ROOT.TColor.GetColor("#85D1FB"))
+    g_error95.SetFillColor(ROOT.TColor.GetColor("#FFCC00"))
     g_error95.SetLineColor(0)
 
-    # 68% central quantile band (inner). CMS mplhep recommended color #FFDF7F (gold).
+    # 68% central quantile band (inner). CMS Brazilian flag green (kGreen+1).
     g_error = make_smooth_graph(g_mcminus, g_mcplus)
-    g_error.SetFillColor(ROOT.TColor.GetColor("#FFDF7F"))
+    g_error.SetFillColor(ROOT.TColor.GetColor("#00CC00"))
     g_error.SetLineColor(0)
 
     if not options.blind:
